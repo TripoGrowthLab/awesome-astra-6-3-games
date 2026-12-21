@@ -31,3 +31,9 @@ test('map all Growth languages to existing website paths',()=>{
   assert.equal(new Set(languages.map(t=>t.file)).size,15)
   assert.deepEqual(languages.map(t=>t.prefix),['','/zh','/zh-Hant','/ja','/ko','/es','/pt','/de','/fr','/it','/ru','','/tr','/uk','/vi'])
 })
+test('every edition has localized spotlight captions and a game count',()=>{
+  for (const t of languages) {
+    assert.match(t.count(91), /91/)
+    for(const id of [490,875,1155]) assert.ok(t.captions[id])
+  }
+})

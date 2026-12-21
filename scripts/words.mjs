@@ -23,3 +23,28 @@ export const languages = rows.trim().split('\n').map(row => {
   return {code,name,intro,explore,latest,play,watch,creator,genres:{racing,action,sports,worlds,horror,arcade},note,report,
     file:code==='en'?'README.md':'docs/'+code+'.md',prefix:site?'/'+site:''}
 })
+
+// Copy for the opening shelf only. A replacement game falls back to its own title.
+const spotlight = `
+en|games|Drive 24 km to the coast|Dive into Jules Verne’s world|Challenge a friend to 1v1
+zh-CN|款游戏|从山巅一路开到海边，全程 24 公里|潜入凡尔纳笔下的海底世界|约个朋友，来场篮球单挑
+zh-TW|款遊戲|從山頂開到海邊，全程 24 公里|潛入凡爾納筆下的海底世界|找朋友來場籃球單挑
+ja|作品|海まで24kmを駆け抜けよう|ヴェルヌの海底世界へ|友達とバスケで1対1
+ko|개 게임|해안까지 24km 달리기|쥘 베른의 바닷속 탐험|친구와 1대1 농구
+es|juegos|Conduce 24 km hasta la costa|Explora el mar de Julio Verne|Reta a un amigo a un 1 contra 1
+pt-BR|jogos|Dirija 24 km até o litoral|Mergulhe no mar de Júlio Verne|Chame um amigo para um x1
+de|Spiele|Fahre 24 km bis zur Küste|Tauch ab mit Jules Verne|Fordere Freunde zum 1:1 heraus
+fr|jeux|Roulez 24 km jusqu’à la côte|Plongez avec Jules Verne|Défiez un ami en un contre un
+it|giochi|Guida per 24 km fino al mare|Immergiti con Jules Verne|Sfida un amico a basket
+ru|игр|Проедьте 24 км до моря|Погрузитесь в мир Жюля Верна|Сыграйте с другом один на один
+ar|لعبة|قد السيارة ٢٤ كم إلى الساحل|اغص في عالم جول فيرن|تحدّ صديقًا في كرة السلة
+tr|oyun|Sahile kadar 24 km sür|Jules Verne’in denizine dal|Arkadaşınla teke tek oyna
+uk|ігор|Проїдьте 24 км до моря|Пірніть у світ Жуля Верна|Зіграйте з другом сам на сам
+vi|trò chơi|Lái xe 24 km ra biển|Lặn vào thế giới của Jules Verne|Đấu bóng rổ 1 chọi 1 với bạn
+`
+for (const line of spotlight.trim().split('\n')) {
+  const [code, unit, drive, dive, duel] = line.split('|')
+  const t = languages.find(t=>t.code===code)
+  t.count = n => code === 'ru' || code === 'uk' ? '🎮 × '+n : n + (/^(zh|ja|ko)/.test(code)?'':' ') + unit
+  t.captions = {490:drive,875:dive,1155:duel}
+}
