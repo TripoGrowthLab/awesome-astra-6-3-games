@@ -1,0 +1,46 @@
+name: Daily arcade sync
+on:
+  schedule:
+    - cron: '17 1 * * *' # 09:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: daily-arcade
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'TripoGrowthLab/awesome-astra-6-3-games' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test scripts/catalog.test.mjs
+      - name: Read published games and render all languages
+        env:
+          CMS_API_KEY: ${{ secrets.CMS_API_KEY }}
+        run: node scripts/sync.mjs
+      - name: Publish only changed catalogs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md docs/*.md
+          if git diff --cached --quiet; then
+            echo 'No catalog changes.'
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: refresh playable Astra games'
+          gh auth setup-git
+          git push origin HEAD:main

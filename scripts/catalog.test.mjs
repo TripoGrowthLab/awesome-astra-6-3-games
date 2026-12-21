@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {catalog, launch} from './catalog.mjs'
+import {languages} from './words.mjs'
+
+const game = {
+  id:1, slug:'first-game', title:'Example', author:'artist', sourceUrl:'https://x.com/artist/status/1234567',
+  status:'published', model:{active:true,slug:'gpt-6-3-astra'}, kind:{slug:'games'},
+  video:{mimeType:'video/mp4',filename:'clip.mp4'},videoChecked:true, playable:true,desktop:'playable',
+  playUrl:'https://game.example.org/play?utm_medium=x&level=2',sourceDate:'2026-12-13'
+}
+test('only public playable browser games for Astra',()=>{
+  assert.equal(catalog([game]).length,1)
+  for(const change of [{status:'draft'},{playable:false},{desktop:'unknown'},{model:{active:true,slug:'other'}},
+    {kind:{slug:'interactive-3d'}},{videoChecked:false},{video:null},{sourceUrl:'javascript:bad'},{playUrl:''}]) {
+    assert.equal(catalog([{...game,...change}]).length,0)
+  }
+})
+test('prefer the newest submission for each destination, preserving game state',()=>{
+  const rows=catalog([game,{...game,id:2,playUrl:'https://game.example.org/play?level=2'}])
+  assert.deepEqual(rows.map(x=>x.id),[2])
+  assert.equal(launch('https://play.example.org/#game=one'),'https://play.example.org/#game=one')
+})
+test('exclude downloads, social links and non-public hosts',()=>{
+  for(const u of ['http://example.org','https://youtube.com/a','https://site.org/g.exe','https://127.0.0.1',
+    'https://u:p@site.com','javascript:alert(1)','https://github.com/a/b','https://t.co/a','https://site.org/?token=x']) {
+    assert.equal(launch(u),undefined)
+  }
+})
+test('map all Growth languages to existing website paths',()=>{
+  assert.equal(new Set(languages.map(t=>t.file)).size,15)
+  assert.deepEqual(languages.map(t=>t.prefix),['','/zh','/zh-Hant','/ja','/ko','/es','/pt','/de','/fr','/it','/ru','','/tr','/uk','/vi'])
+})
