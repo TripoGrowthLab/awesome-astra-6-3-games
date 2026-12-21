@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { relative, dirname } from 'node:path'
 import { catalog, readCMS } from './catalog.mjs'
+import { gameTitle } from './titles.mjs'
 import { languages } from './words.mjs'
 
 const github = 'https://github.com/TripoGrowthLab/awesome-astra-6-3-games'
@@ -14,7 +15,7 @@ function render(t,games) {
   const site = (path,placement) => 'https://www.tripo3d.ai'+t.prefix+'/3d-ai-slop/'+path+
     '?utm_source=github&utm_medium=referral&utm_campaign=awesome-astra-6-3-games&utm_content='+placement+'-'+t.code
   const gallery = where => site('models/gpt-6-3-astra',where)
-  const title = x => escape(x.localTitle?.[t.code] || x.localTitle?.en || x.title)
+  const title = x => escape(gameTitle(x, t.code))
   const play = x => link(x.url,'▶ '+t.play)
   const preview = x => link(site(x.slug,'clip'),t.watch)
   const author = x => link(x.sourceUrl,'@'+escape(x.author))

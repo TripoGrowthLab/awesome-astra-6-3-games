@@ -12,6 +12,6 @@
 
 ## Selection and updates
 
-The [daily workflow](https://github.com/TripoGrowthLab/awesome-astra-6-3-games/actions/workflows/daily.yml) checks Tripo’s 3D AI Slop Gallery at 01:17 UTC. It selects published GPT-6.3 Astra games marked playable on desktop with a checked clip and a launch link. It excludes social posts, downloads, known broken destinations and duplicate URLs. The playable flag comes from Tripo. It cannot guarantee that a third-party site still works. Genres are inferred from titles and descriptions. Titles use the source language when a translation is missing.
+The [daily workflow](https://github.com/TripoGrowthLab/awesome-astra-6-3-games/actions/workflows/daily.yml) checks Tripo’s 3D AI Slop Gallery at 01:17 UTC. It selects published GPT-6.3 Astra games marked playable on desktop with a checked clip and a launch link. It excludes social posts, downloads, known broken destinations and duplicate URLs. The playable flag comes from Tripo. It cannot guarantee that a third-party site still works. Genres are inferred from titles and descriptions. Titles use the gallery translation first. Where it is missing, the list uses a matching editorial translation or the original title. Editorial translations may add a short description of play.
 
 Run the offline tests with Node.js 24 and `node --test scripts/catalog.test.mjs`. Maintainers can run `node scripts/sync.mjs` with CMS_API_KEY in the environment. Only the main branch workflow reads the repository secret. A failed or incomplete fetch leaves the published catalog unchanged.

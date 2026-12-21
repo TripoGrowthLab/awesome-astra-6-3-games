@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {catalog, launch} from './catalog.mjs'
+import {gameTitle} from './titles.mjs'
 import {languages} from './words.mjs'
 
 const game = {
@@ -42,4 +43,11 @@ test('genre signals describe play, not rendering technology',()=>{
   assert.equal(classify('Octopus game with ray tracing'), 'arcade')
   assert.equal(classify('Action game with tank driving'), 'action')
   assert.equal(classify('Kart racing'), 'racing')
+})
+test('editorial names only fill untranslated slots for the exact game',()=>{
+  const source = {id:1191, localTitle:{en:'FROSTLINE'}}
+  assert.equal(gameTitle(source,'zh-CN'),'FROSTLINE · 高山单板滑雪')
+  assert.equal(gameTitle({...source,localTitle:{en:'FROSTLINE','zh-CN':'雪线'}},'zh-CN'),'雪线')
+  assert.equal(gameTitle({id:1191, title:'New title'},'zh-CN'),'New title')
+  assert.equal(gameTitle({...source,id:10000},'zh-CN'),'FROSTLINE')
 })
