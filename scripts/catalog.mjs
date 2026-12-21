@@ -36,10 +36,10 @@ export function catalog(docs) {
 function genre(x) {
   const s = [x.title, x.brief].join(' ').toLowerCase()
   if (/horror|werewolf|haunted/.test(s)) return 'horror'
-  if (/racing|driving|driver|kart|truck|rally|drift/.test(s)) return 'racing'
+  if (/\b(shooter|gunship|fight|boss battle|combat|action game|ninja|rampage|whale hunter|battlefield|mecha game)/.test(s)) return 'action'
+  if (/\b(racing|driving|driver|kart|truck|rally|drift)/.test(s)) return 'racing'
   if (/basketball|snowboard|cycling|golf|football|soccer|tennis|baseball|skating/.test(s)) return 'sports'
-  if (/shooter|gunship|fight|boss battle|combat|action game|ninja|rampage|hunting game|battlefield/.test(s) && x.id !== 1186) return 'action'
-  if (/adventure|explor|rpg|story|open.world|habitat|city walk|flight|flying|diving|simulat|yacht/.test(s)) return 'worlds'
+  if (/adventure|explor|rpg|story|open.world|habitat|city walk|city game|flight|flying|diving|simulat|yacht/.test(s)) return 'worlds'
   return 'arcade'
 }
 

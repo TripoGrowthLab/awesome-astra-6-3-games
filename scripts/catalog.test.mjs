@@ -37,3 +37,9 @@ test('every edition has localized spotlight captions and a game count',()=>{
     for(const id of [490,875,1155]) assert.ok(t.captions[id])
   }
 })
+test('genre signals describe play, not rendering technology',()=>{
+  const classify = brief => catalog([{ ...game, brief }])[0].genre
+  assert.equal(classify('Octopus game with ray tracing'), 'arcade')
+  assert.equal(classify('Action game with tank driving'), 'action')
+  assert.equal(classify('Kart racing'), 'racing')
+})
